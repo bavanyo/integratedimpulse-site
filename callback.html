@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorization — Integrated Impulse</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0f;
+      color: #e8e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      background: #13131f;
+      border: 1px solid #ffffff10;
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    .icon { font-size: 48px; margin-bottom: 20px; }
+    h1 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    p { font-size: 15px; color: #7880a0; line-height: 1.6; margin-bottom: 16px; }
+    .code-box {
+      background: #0a0a0f;
+      border: 1px solid #ffffff15;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #7c9eff;
+      word-break: break-all;
+      text-align: left;
+      margin-top: 20px;
+      display: none;
+    }
+    .label { font-size: 11px; color: #404060; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code');
+      var state = params.get('state');
+      var error = params.get('error');
+
+      var icon = document.getElementById('icon');
+      var title = document.getElementById('title');
+      var msg = document.getElementById('msg');
+      var codeBox = document.getElementById('code-box');
+      var codeVal = document.getElementById('code-val');
+
+      if (error) {
+        icon.textContent = '❌';
+        title.textContent = 'Authorization Failed';
+        msg.textContent = 'Error: ' + error + '. Please close this window and try again.';
+      } else if (code) {
+        icon.textContent = '✅';
+        title.textContent = 'Authorization Successful';
+        msg.textContent = 'Copy the authorization code below and paste it into the setup terminal.';
+        codeVal.textContent = code;
+        codeBox.style.display = 'block';
+      } else {
+        icon.textContent = '🔗';
+        title.textContent = 'OAuth Callback';
+        msg.textContent = 'This page handles OAuth redirects for Integrated Impulse. No action needed.';
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="card">
+    <div class="icon" id="icon">🔗</div>
+    <h1 id="title">Processing...</h1>
+    <p id="msg"></p>
+    <div class="code-box" id="code-box">
+      <div class="label">Authorization Code</div>
+      <div id="code-val"></div>
+    </div>
+  </div>
+</body>
+</html>
